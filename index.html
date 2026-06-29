@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOOKS合同会社 | ビジネスを加速させるウェブ開発パートナー</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                        display: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark:    '#080E1A',
+                            navy:    '#0D1526',
+                            primary: '#38BDF8',
+                            cyan:    '#06B6D4',
+                            green:   '#34D399',
+                            accent:  '#818CF8',
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px)",
+                    },
+                    backgroundSize: {
+                        'grid': '60px 60px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ========== ベーススタイル ========== */
+        body {
+            background-color: #080E1A;
+        }
+
+        /* グリッド背景 */
+        .grid-bg {
+            background-image: linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* ========== テキストグラデーション ========== */
+        .gradient-text {
+            background: linear-gradient(120deg, #38BDF8 0%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-accent {
+            background: linear-gradient(120deg, #818CF8 0%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ========== グラデーション背景 ========== */
+        .gradient-bg {
+            background: linear-gradient(120deg, #38BDF8 0%, #34D399 100%);
+        }
+
+        /* ========== グロー効果 ========== */
+        .glow-primary {
+            box-shadow: 0 0 60px -15px rgba(56, 189, 248, 0.4);
+        }
+        .glow-green {
+            box-shadow: 0 0 60px -15px rgba(52, 211, 153, 0.3);
+        }
+
+        /* ========== ガラスカード ========== */
+        .glass-card {
+            background: rgba(13, 21, 38, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(13, 21, 38, 0.85);
+        }
+
+        /* ========== スクロールアニメーション ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ========== ナビゲーション下線アニメーション ========== */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, #38BDF8, #34D399);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ========== ヒーロー装飾ドット ========== */
+        .dot-grid {
+            background-image: radial-gradient(circle, rgba(56,189,248,0.15) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* ========== ボーダーグラデーション ========== */
+        .border-gradient {
+            position: relative;
+        }
+        .border-gradient::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.5), rgba(52,211,153,0.3), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* ========== サービスカードのアクセントライン ========== */
+        .service-card-primary:hover { border-color: rgba(56, 189, 248, 0.4); }
+        .service-card-green:hover   { border-color: rgba(52, 211, 153, 0.4); }
+        .service-card-accent:hover  { border-color: rgba(129, 140, 248, 0.4); }
+
+        /* ========== テーブル行ホバー ========== */
+        .table-row:hover {
+            background: rgba(56, 189, 248, 0.04);
+        }
+
+        /* ========== スクロールバー ========== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #080E1A; }
+        ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.5); }
+
+        /* ========== 選択テキスト ========== */
+        ::selection {
+            background: rgba(56, 189, 248, 0.3);
+            color: #fff;
+        }
+
+        /* ========== パルスドット ========== */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.3); }
+        }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+        /* ========== フローティングアニメーション ========== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        /* ========== 軌道回転 ========== */
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .orbit-slow { animation: orbit 50s linear infinite; }
+        .orbit-reverse { animation: orbit 35s linear infinite reverse; }
+    </style>
+</head>
+
+<body class="bg-brand-dark text-slate-100 font-sans overflow-x-hidden">
+
+    <!-- ========== 背景装飾 ========== -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <!-- グリッドパターン -->
+        <div class="absolute inset-0 grid-bg opacity-60"></div>
+        <!-- グローオーブ -->
+        <div class="absolute top-[-10vh] left-[10%] w-[600px] h-[600px] bg-brand-primary/8 rounded-full blur-[140px]"></div>
+        <div class="absolute top-[50vh] right-[-5%] w-[500px] h-[500px] bg-brand-green/6 rounded-full blur-[160px]"></div>
+        <div class="absolute bottom-[5vh] left-[20%] w-[400px] h-[400px] bg-brand-accent/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- ========== ヘッダーナビゲーション ========== -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+            <!-- ロゴ -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center font-black text-white text-xl shadow-lg shadow-brand-primary/30 group-hover:scale-105 group-hover:shadow-brand-primary/50 transition-all duration-300">
+                    L
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="text-xl font-black tracking-widest text-white font-display">LOOKS</span>
+                    <span class="text-[9px] text-slate-500 tracking-[0.2em] font-medium uppercase mt-0.5">合同会社</span>
+                </div>
+            </a>
+
+            <!-- デスクトップメニュー -->
+            <nav class="hidden md:flex items-center space-x-10">
+                <a href="#about"    class="nav-link text-slate-400 hover:text-white text-sm font-medium tracking-wide transition-colors duration-200">About</a>
+                <a href="#services" class="nav-link text-slate-400 hover:text-white text-sm font-medium tracking-wide transition-colors duration-200">Services</a>
+                <a href="#features" class="nav-link text-slate-400 hover:text-white text-sm font-medium tracking-wide transition-colors duration-200">Strengths</a>
+                <a href="#company"  class="nav-link text-slate-400 hover:text-white text-sm font-medium tracking-wide transition-colors duration-200">Company</a>
+            </nav>
+
+            <!-- モバイルメニューボタン -->
+            <button id="menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-all duration-200" aria-label="メニューを開く">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/60 bg-brand-dark/95 backdrop-blur-xl px-6 py-6 space-y-1">
+            <a href="#about"    class="flex items-center space-x-3 text-slate-300 hover:text-brand-primary px-4 py-3 rounded-xl hover:bg-brand-primary/5 text-base font-medium transition-all duration-200">
+                <i class="fa-solid fa-circle-info w-5 text-center text-brand-primary/60"></i>
+                <span>LOOKSについて</span>
+            </a>
+            <a href="#services" class="flex items-center space-x-3 text-slate-300 hover:text-brand-primary px-4 py-3 rounded-xl hover:bg-brand-primary/5 text-base font-medium transition-all duration-200">
+                <i class="fa-solid fa-layer-group w-5 text-center text-brand-primary/60"></i>
+                <span>事業内容</span>
+            </a>
+            <a href="#features" class="flex items-center space-x-3 text-slate-300 hover:text-brand-primary px-4 py-3 rounded-xl hover:bg-brand-primary/5 text-base font-medium transition-all duration-200">
+                <i class="fa-solid fa-star w-5 text-center text-brand-primary/60"></i>
+                <span>選ばれる理由</span>
+            </a>
+            <a href="#company"  class="flex items-center space-x-3 text-slate-300 hover:text-brand-primary px-4 py-3 rounded-xl hover:bg-brand-primary/5 text-base font-medium transition-all duration-200">
+                <i class="fa-solid fa-building w-5 text-center text-brand-primary/60"></i>
+                <span>会社概要</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ========== ヒーローセクション ========== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-20">
+
+        <!-- ドットグリッド装飾 -->
+        <div class="absolute inset-0 dot-grid opacity-30 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center py-24">
+
+            <!-- テキストエリア -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+
+                <!-- バッジ -->
+                <div class="inline-flex items-center space-x-2.5 bg-brand-primary/8 border border-brand-primary/20 text-brand-primary px-5 py-2 rounded-full text-xs font-semibold tracking-[0.15em] uppercase">
+                    <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+                    <span>Web Development &amp; Digital Solution</span>
+                </div>
+
+                <!-- メインコピー -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-white font-display">
+                    ビジネスの価値を<br>
+                    <span class="gradient-text">「カタチ」</span>で届ける
+                </h1>
+
+                <!-- サブコピー -->
+                <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-[1.9]">
+                    LOOKS合同会社は、企業や個人事業主様のビジネスの本質を見据え、その魅力を最大化するウェブサイトの開発とデジタルソリューションを提供します。お客様の事業の心強い加速力となるデジタル基盤を構築します。
+                </p>
+
+                <!-- CTAボタン -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#services" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 gradient-bg text-white font-bold rounded-xl shadow-lg shadow-brand-primary/20 hover:shadow-brand-primary/40 hover:scale-[1.03] transition-all duration-300 text-sm tracking-wide">
+                        <span>事業内容を見る</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform duration-200"></i>
+                    </a>
+                    <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-slate-300 hover:text-white font-bold rounded-xl border border-slate-700 hover:border-slate-500 hover:bg-slate-800/50 transition-all duration-300 text-sm tracking-wide">
+                        私たちについて
+                    </a>
+                </div>
+
+                <!-- 統計バッジ群 -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4">
+                    <div class="flex items-center gap-2 text-slate-400 text-xs">
+                        <i class="fa-solid fa-shield-halved text-brand-green"></i>
+                        <span>高品質・自社開発</span>
+                    </div>
+                    <div class="w-px h-4 bg-slate-700"></div>
+                    <div class="flex items-center gap-2 text-slate-400 text-xs">
+                        <i class="fa-solid fa-bolt text-brand-primary"></i>
+                        <span>迅速・柔軟な対応</span>
+                    </div>
+                    <div class="w-px h-4 bg-slate-700"></div>
+                    <div class="flex items-center gap-2 text-slate-400 text-xs">
+                        <i class="fa-solid fa-handshake text-brand-accent"></i>
+                        <span>伴走型サポート</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ビジュアルエリア -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="relative w-full max-w-[400px] aspect-square float-anim">
+
+                    <!-- 外枠グロー -->
+                    <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-primary/20 to-brand-green/10 blur-2xl scale-110"></div>
+
+                    <!-- メインカード -->
+                    <div class="relative w-full h-full rounded-3xl glass-card border-gradient overflow-hidden flex items-center justify-center p-10">
+
+                        <!-- 軌道SVG -->
+                        <svg viewBox="0 0 220 220" class="absolute inset-0 w-full h-full" fill="none">
+                            <!-- 外軌道 -->
+                            <circle cx="110" cy="110" r="95" stroke="rgba(56,189,248,0.12)" stroke-width="1" stroke-dasharray="8 6" class="orbit-slow" style="transform-origin: 110px 110px"/>
+                            <!-- 中軌道 -->
+                            <circle cx="110" cy="110" r="70" stroke="rgba(52,211,153,0.15)" stroke-width="1" stroke-dasharray="4 8" class="orbit-reverse" style="transform-origin: 110px 110px"/>
+                            <!-- 内軌道 -->
+                            <circle cx="110" cy="110" r="45" stroke="rgba(129,140,248,0.1)" stroke-width="1"/>
+
+                            <!-- ノード（外軌道上） -->
+                            <circle cx="205" cy="110" r="5" fill="#38BDF8" opacity="0.8"/>
+                            <circle cx="15"  cy="110" r="3" fill="#34D399" opacity="0.7"/>
+                            <circle cx="110" cy="15"  r="4" fill="#818CF8" opacity="0.6"/>
+
+                            <!-- コネクションライン -->
+                            <line x1="110" y1="110" x2="205" y2="110" stroke="rgba(56,189,248,0.15)" stroke-width="1" stroke-dasharray="3 4"/>
+                            <line x1="110" y1="110" x2="15"  y2="110" stroke="rgba(52,211,153,0.15)" stroke-width="1" stroke-dasharray="3 4"/>
+                            <line x1="110" y1="110" x2="110" y2="15"  stroke="rgba(129,140,248,0.15)" stroke-width="1" stroke-dasharray="3 4"/>
+
+                            <!-- コアグラデーション定義 -->
+                            <defs>
+                                <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%"   stop-color="#38BDF8" stop-opacity="0.9"/>
+                                    <stop offset="60%"  stop-color="#34D399" stop-opacity="0.5"/>
+                                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <!-- コアグロー -->
+                            <circle cx="110" cy="110" r="30" fill="url(#core-glow)"/>
+                        </svg>
+
+                        <!-- 中央アイコン -->
+                        <div class="relative z-10 flex flex-col items-center gap-4">
+                            <div class="w-20 h-20 rounded-2xl gradient-bg flex items-center justify-center shadow-2xl shadow-brand-primary/40">
+                                <i class="fa-solid fa-laptop-code text-3xl text-white"></i>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-white font-black text-lg tracking-widest font-display">LOOKS</p>
+                                <p class="text-slate-500 text-[10px] tracking-[0.2em] uppercase mt-0.5">合同会社</p>
+                            </div>
+                        </div>
+
+                        <!-- 角の装飾 -->
+                        <div class="absolute top-4 right-4 w-2 h-2 rounded-full bg-brand-primary/60"></div>
+                        <div class="absolute bottom-4 left-4 w-1.5 h-1.5 rounded-full bg-brand-green/60"></div>
+                        <div class="absolute top-4 left-4 w-1 h-1 rounded-full bg-brand-accent/60"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- スクロールインジケーター -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600 animate-bounce">
+            <span class="text-[10px] tracking-[0.2em] uppercase">Scroll</span>
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+        </div>
+    </section>
+
+    <!-- ========== LOOKSについて (ABOUT) ========== -->
+    <section id="about" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+
+                <!-- 画像エリア -->
+                <div class="lg:col-span-5 order-2 lg:order-1 reveal">
+                    <div class="relative group">
+                        <!-- グロー背景 -->
+                        <div class="absolute -inset-3 rounded-3xl bg-gradient-to-br from-brand-primary/20 to-brand-green/10 blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-700"></div>
+
+                        <!-- 画像カード -->
+                        <div class="relative rounded-2xl overflow-hidden border border-slate-800/80 border-gradient">
+                            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80"
+                                 alt="ウェブ開発とコラボレーション"
+                                 class="w-full h-80 object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent"></div>
+
+                            <!-- 画像上バッジ -->
+                            <div class="absolute bottom-5 left-5 right-5">
+                                <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-brand-green/20 flex items-center justify-center text-brand-green flex-shrink-0">
+                                        <i class="fa-solid fa-chart-line text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-slate-500 tracking-wider uppercase">Mission</p>
+                                        <p class="text-xs font-bold text-white mt-0.5">持続可能なデジタル変革を伴走サポート</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- テキストエリア -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-8 reveal reveal-delay-1">
+                    <div class="space-y-3">
+                        <span class="inline-flex items-center gap-2 text-brand-primary font-semibold tracking-[0.2em] text-xs uppercase">
+                            <span class="w-6 h-px bg-brand-primary"></span>
+                            About Us
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight font-display">
+                            ビジネスの数だけ、<br>理想の「見え方（LOOKS）」がある。
+                        </h2>
+                    </div>
+
+                    <div class="space-y-5 text-slate-400 leading-[1.9] text-sm sm:text-base">
+                        <p>
+                            現代におけるウェブサイトは、単なる「オンライン上の会社案内」ではありません。それは、企業や個人事業主様のビジョンを発信し、見込み顧客と出会い、そして新たな事業価値を創出するための<strong class="text-slate-200 font-semibold">最も重要な顧客体験の場</strong>です。
+                        </p>
+                        <p>
+                            私たちLOOKS合同会社は、お客様一人ひとりの事業特性を深く理解し、デザイン（見た目の洗練）と開発テクノロジー（高い機能性・セキュリティ）の両面から、成果につながるウェブソリューションを作り上げます。
+                        </p>
+                    </div>
+
+                    <!-- コアバリュー -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="glass-card rounded-xl p-4 flex items-start gap-3 hover:border-brand-primary/30 transition-all duration-300">
+                            <div class="w-8 h-8 rounded-lg bg-brand-primary/10 flex items-center justify-center text-brand-primary flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-code text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">一貫した自社開発</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">設計から実装までワンストップで、高品質を保ちます。</p>
+                            </div>
+                        </div>
+                        <div class="glass-card rounded-xl p-4 flex items-start gap-3 hover:border-brand-green/30 transition-all duration-300">
+                            <div class="w-8 h-8 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-bullseye text-xs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">ビジネスに最適化した設計</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">目標達成に必要なUXを重視した設計を行います。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 事業内容 (SERVICES) ========== -->
+    <section id="services" class="py-32 px-6 relative">
+        <!-- セクション背景 -->
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-navy/30 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto space-y-20 relative">
+
+            <!-- セクションヘッダー -->
+            <div class="text-center max-w-2xl mx-auto space-y-5 reveal">
+                <span class="inline-flex items-center gap-2 text-brand-green font-semibold tracking-[0.2em] text-xs uppercase">
+                    <span class="w-6 h-px bg-brand-green"></span>
+                    Our Services
+                    <span class="w-6 h-px bg-brand-green"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white font-display">事業を加速する開発ラインナップ</h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    高度なコーディング技術から集客を見据えた設計まで。<br>ビジネスをアップデートする各種ウェブ開発業務を提供します。
+                </p>
+            </div>
+
+            <!-- サービスグリッド -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- サービス 1：ウェブサイト・アプリ開発 -->
+                <div class="glass-card service-card-primary rounded-2xl p-8 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-400 reveal">
+                    <div class="space-y-6">
+                        <!-- アイコン -->
+                        <div class="relative w-14 h-14">
+                            <div class="absolute inset-0 rounded-xl bg-brand-primary/10 blur-md group-hover:bg-brand-primary/20 transition-all duration-300"></div>
+                            <div class="relative w-14 h-14 rounded-xl bg-brand-dark border border-brand-primary/20 flex items-center justify-center text-brand-primary text-2xl group-hover:border-brand-primary/50 group-hover:scale-105 transition-all duration-300">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                        </div>
+                        <!-- テキスト -->
+                        <div class="space-y-3">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-primary transition-colors duration-200">ウェブサイト・アプリ開発</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                コーポレートサイト、ランディングページ（LP）、サービス紹介サイトなど、レスポンシブ対応した高品質なウェブサイトをフルスクラッチで開発します。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- フッター -->
+                    <div class="border-t border-slate-800/60 pt-5 mt-8 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-500 tracking-wider font-mono">HTML / CSS / JS / Next.js</span>
+                        <!--
+                        <div class="w-7 h-7 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform duration-200"></i>                           
+                        </div>
+                        -->
+                    </div>
+                </div>
+
+                <!-- サービス 2：WEBシステム・CMS構築 -->
+                <div class="glass-card service-card-green rounded-2xl p-8 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-400 reveal reveal-delay-1">
+                    <div class="space-y-6">
+                        <div class="relative w-14 h-14">
+                            <div class="absolute inset-0 rounded-xl bg-brand-green/10 blur-md group-hover:bg-brand-green/20 transition-all duration-300"></div>
+                            <div class="relative w-14 h-14 rounded-xl bg-brand-dark border border-brand-green/20 flex items-center justify-center text-brand-green text-2xl group-hover:border-brand-green/50 group-hover:scale-105 transition-all duration-300">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-green transition-colors duration-200">WEBシステム・CMS構築</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                管理画面・予約管理・会員制サイトなどのカスタムWebアプリケーション開発、またはWordPress等のCMSをベースにした自社更新性の高いウェブシステム設計を行います。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-800/60 pt-5 mt-8 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-500 tracking-wider font-mono">CMS / Web App / Database</span>
+                        
+                        <!--
+                        <div class="w-7 h-7 rounded-full bg-brand-green/10 flex items-center justify-center text-brand-green group-hover:bg-brand-green group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform duration-200"></i>
+                        </div>
+                        -->
+                    </div>
+                </div>
+
+                <!-- サービス 3：運用保守・パフォーマンス改善 -->
+                <div class="glass-card service-card-accent rounded-2xl p-8 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-400 reveal reveal-delay-2">
+                    <div class="space-y-6">
+                        <div class="relative w-14 h-14">
+                            <div class="absolute inset-0 rounded-xl bg-brand-accent/10 blur-md group-hover:bg-brand-accent/20 transition-all duration-300"></div>
+                            <div class="relative w-14 h-14 rounded-xl bg-brand-dark border border-brand-accent/20 flex items-center justify-center text-brand-accent text-2xl group-hover:border-brand-accent/50 group-hover:scale-105 transition-all duration-300">
+                                <i class="fa-solid fa-gauge-high"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors duration-200">運用保守・パフォーマンス改善</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                既存サイトの高速化（パフォーマンスチューニング）、SEO内部設計の最適化、セキュリティ強化、日々のサーバー保守管理など、ビジネスの「安心」を裏方として支えます。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-800/60 pt-5 mt-8 flex justify-between items-center">
+                        <span class="text-[11px] text-slate-500 tracking-wider font-mono">SEO / Performance / Security</span>
+                        <!--
+                        <div class="w-7 h-7 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform duration-200"></i>
+                        </div>
+                        -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 選ばれる理由 (FEATURES) ========== -->
+    <section id="features" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto space-y-20">
+
+            <!-- セクションヘッダー -->
+            <div class="text-center max-w-2xl mx-auto space-y-5 reveal">
+                <span class="inline-flex items-center gap-2 text-brand-primary font-semibold tracking-[0.2em] text-xs uppercase">
+                    <span class="w-6 h-px bg-brand-primary"></span>
+                    Our Strengths
+                    <span class="w-6 h-px bg-brand-primary"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white font-display">なぜLOOKSが選ばれるのか</h2>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    ただコードを書くのではなく、クライアントのビジネス目的を果たす<br>「手段としてのウェブサイト」にこだわります。
+                </p>
+            </div>
+
+            <!-- コンテンツグリッド -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- 画像 -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative group rounded-2xl overflow-hidden border border-slate-800/60 border-gradient">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+                             alt="高度なコーディング・プログラミング"
+                             class="w-full h-96 object-cover object-center brightness-75 group-hover:brightness-90 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-dark/80 via-transparent to-brand-primary/5"></div>
+                        <!-- 画像上のラベル -->
+                        <div class="absolute top-5 left-5">
+                            <span class="glass-card text-[10px] text-brand-primary font-semibold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full">
+                                Tech &amp; Design
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 強みリスト -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- 特徴 1 -->
+                    <div class="glass-card rounded-2xl p-6 flex gap-5 group hover:border-brand-primary/30 hover:-translate-y-1 transition-all duration-300 reveal">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-xl bg-brand-dark border border-brand-primary/20 flex items-center justify-center font-black text-brand-primary font-display text-sm group-hover:bg-brand-primary group-hover:text-white group-hover:border-brand-primary transition-all duration-300">
+                                01
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-base font-bold text-white">ビジネスの目的に直結する「設計思考」</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                「集客したい」「ブランドイメージを伝えたい」「社内業務を効率化したい」など、サイトを作る真の目的から逆算し、最も効果の高い情報設計とユーザー導線（UX）をご提案します。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 特徴 2 -->
+                    <div class="glass-card rounded-2xl p-6 flex gap-5 group hover:border-brand-green/30 hover:-translate-y-1 transition-all duration-300 reveal reveal-delay-1">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-xl bg-brand-dark border border-brand-green/20 flex items-center justify-center font-black text-brand-green font-display text-sm group-hover:bg-brand-green group-hover:text-white group-hover:border-brand-green transition-all duration-300">
+                                02
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-base font-bold text-white">徹底的なアクセシビリティと品質管理</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                マルチデバイスでの表示崩れ防止はもちろん、表示速度の改善、SEOに適したコード構造の最適化など、裏側の細部にまで徹底的にこだわって開発します。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 特徴 3 -->
+                    <div class="glass-card rounded-2xl p-6 flex gap-5 group hover:border-brand-accent/30 hover:-translate-y-1 transition-all duration-300 reveal reveal-delay-2">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 rounded-xl bg-brand-dark border border-brand-accent/20 flex items-center justify-center font-black text-brand-accent font-display text-sm group-hover:bg-brand-accent group-hover:text-white group-hover:border-brand-accent transition-all duration-300">
+                                03
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-base font-bold text-white">顔が見えるからこその柔軟なコミュニケーション</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                少数精鋭だからこそ、大企業のような形骸化した手続きはなく、迅速かつ柔軟に対応します。小さな改善要望から本格的なシステム変更まで、常に並走するパートナーとしてあり続けます。
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 会社概要 (COMPANY) ========== -->
+    <section id="company" class="py-32 px-6 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-navy/30 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto space-y-16 relative">
+
+            <!-- セクションヘッダー -->
+            <div class="text-center space-y-5 reveal">
+                <span class="inline-flex items-center gap-2 text-brand-primary font-semibold tracking-[0.2em] text-xs uppercase">
+                    <span class="w-6 h-px bg-brand-primary"></span>
+                    Company Profile
+                    <span class="w-6 h-px bg-brand-primary"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white font-display">会社概要</h2>
+                <p class="text-slate-400 text-sm sm:text-base">LOOKS合同会社の基本情報をご紹介します。</p>
+            </div>
+
+            <!-- 会社情報テーブル -->
+            <div class="glass-card rounded-2xl overflow-hidden reveal">
+                <!-- テーブルヘッダー装飾 -->
+                <div class="h-1 w-full gradient-bg"></div>
+
+                <div class="divide-y divide-slate-800/60">
+
+                    <!-- 会社名 -->
+                    <div class="table-row grid grid-cols-1 md:grid-cols-4 px-8 py-6 transition-colors duration-200">
+                        <div class="flex items-center gap-2 text-slate-500 text-xs font-semibold tracking-[0.15em] uppercase md:col-span-1 mb-2 md:mb-0">
+                            <span class="w-1 h-4 rounded-full gradient-bg flex-shrink-0"></span>
+                            会社名
+                        </div>
+                        <div class="text-white text-sm font-semibold md:col-span-3">LOOKS合同会社</div>
+                    </div>
+
+                    <!-- 代表者 -->
+                    <div class="table-row grid grid-cols-1 md:grid-cols-4 px-8 py-6 transition-colors duration-200">
+                        <div class="flex items-center gap-2 text-slate-500 text-xs font-semibold tracking-[0.15em] uppercase md:col-span-1 mb-2 md:mb-0">
+                            <span class="w-1 h-4 rounded-full gradient-bg flex-shrink-0"></span>
+                            代表者
+                        </div>
+                        <div class="text-white text-sm md:col-span-3">代表社員　田中 克</div>
+                    </div>
+
+                    <!-- 所在地 -->
+                    <div class="table-row grid grid-cols-1 md:grid-cols-4 px-8 py-6 transition-colors duration-200">
+                        <div class="flex items-center gap-2 text-slate-500 text-xs font-semibold tracking-[0.15em] uppercase md:col-span-1 mb-2 md:mb-0">
+                            <span class="w-1 h-4 rounded-full gradient-bg flex-shrink-0"></span>
+                            所在地
+                        </div>
+                        <div class="text-white text-sm md:col-span-3 leading-relaxed">
+                            〒175-0094　東京都板橋区成増3丁目44-2　チェリーコーポB-2
+                        </div>
+                    </div>
+
+                    <!-- 事業内容 -->
+                    <div class="table-row grid grid-cols-1 md:grid-cols-4 px-8 py-6 transition-colors duration-200">
+                        <div class="flex items-center gap-2 text-slate-500 text-xs font-semibold tracking-[0.15em] uppercase md:col-span-1 mb-3 md:mb-0">
+                            <span class="w-1 h-4 rounded-full gradient-bg flex-shrink-0"></span>
+                            事業内容
+                        </div>
+                        <div class="md:col-span-3 space-y-2.5">
+                            <div class="flex items-start gap-2.5 text-slate-300 text-sm">
+                                <i class="fa-solid fa-chevron-right text-brand-primary text-[10px] mt-1.5 flex-shrink-0"></i>
+                                <span>ウェブサイト・ウェブアプリケーションの開発・保守運用</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 text-slate-300 text-sm">
+                                <i class="fa-solid fa-chevron-right text-brand-primary text-[10px] mt-1.5 flex-shrink-0"></i>
+                                <span>各種CMS（WordPress等）の導入・構築サポート</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 text-slate-300 text-sm">
+                                <i class="fa-solid fa-chevron-right text-brand-primary text-[10px] mt-1.5 flex-shrink-0"></i>
+                                <span>UI / UX デザイン設計・デジタルコンテンツの企画制作</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 text-slate-300 text-sm">
+                                <i class="fa-solid fa-chevron-right text-brand-primary text-[10px] mt-1.5 flex-shrink-0"></i>
+                                <span>ウェブパフォーマンス高速化、SEO対策に関するコンサルティング</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== フッター ========== -->
+    <footer class="relative border-t border-slate-800/60 py-12 px-6">
+        <div class="absolute inset-0 bg-brand-navy/40 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                <!-- ロゴ -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-9 h-9 rounded-xl gradient-bg flex items-center justify-center font-black text-white text-base shadow-lg shadow-brand-primary/20 group-hover:scale-105 transition-transform duration-300">
+                        L
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-base font-black tracking-widest text-white font-display">LOOKS</span>
+                        <span class="text-[8px] text-slate-500 tracking-[0.2em] uppercase mt-0.5">合同会社</span>
+                    </div>
+                </a>
+
+                <!-- ナビゲーション -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#about"    class="text-slate-500 hover:text-slate-300 text-xs tracking-wide transition-colors duration-200">About</a>
+                    <a href="#services" class="text-slate-500 hover:text-slate-300 text-xs tracking-wide transition-colors duration-200">Services</a>
+                    <a href="#features" class="text-slate-500 hover:text-slate-300 text-xs tracking-wide transition-colors duration-200">Strengths</a>
+                    <a href="#company"  class="text-slate-500 hover:text-slate-300 text-xs tracking-wide transition-colors duration-200">Company</a>
+                </nav>
+
+                <!-- コピーライト -->
+                <p class="text-slate-600 text-xs tracking-wide">
+                    &copy; 2026 LOOKS LLC. All rights reserved.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JavaScript ========== -->
+    <script>
+        // ---- モバイルナビゲーション ----
+        const menuBtn    = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            // アイコン切り替え
+            const icon = menuBtn.querySelector('i');
+            icon.className = isHidden ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+        });
+
+        // リンククリック時にメニューを閉じる
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        // ---- スクロール時のヘッダースタイル変化 ----
+        const header = document.getElementById('header');
+        const updateHeader = () => {
+            if (window.scrollY > 60) {
+                header.classList.add('bg-brand-dark/90', 'backdrop-blur-xl', 'border-b', 'border-slate-800/60', 'shadow-2xl', 'shadow-brand-dark/50');
+            } else {
+                header.classList.remove('bg-brand-dark/90', 'backdrop-blur-xl', 'border-b', 'border-slate-800/60', 'shadow-2xl', 'shadow-brand-dark/50');
+            }
+        };
+        window.addEventListener('scroll', updateHeader, { passive: true });
+        updateHeader();
+
+        // ---- スクロールアニメーション (Intersection Observer) ----
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ---- ページ読み込み時に既に見えている要素を即時表示 ----
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.95) {
+                    el.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
